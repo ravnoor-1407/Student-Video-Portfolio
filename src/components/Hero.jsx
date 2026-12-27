@@ -4,10 +4,38 @@ import { ArrowDown, Volume2, VolumeX, Video, X } from 'lucide-react';
 import { profile } from '../data/portfolio.js';
 
 export default function Hero() {
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
+  const userMutedRef = useRef(false);
+  const heroInViewRef = useRef(true);
+  const needsGestureRef = useRef(false);
   const [hasVideo, setHasVideo] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [showReelNote, setShowReelNote] = useState(false);
+
+  const attemptUnmutedPlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.volume = 1;
+    vid.muted = false;
+    const promise = vid.play();
+    if (promise && typeof promise.then === 'function') {
+      promise
+        .then(() => {
+          needsGestureRef.current = false;
+          setMuted(false);
+        })
+        .catch(() => {
+          // Browser blocked unmuted autoplay before interaction — play muted cleanly & unmute on first interaction
+          needsGestureRef.current = true;
+          vid.muted = true;
+          setMuted(true);
+          vid.play().catch(() => {});
+        });
+    } else {
+      setMuted(false);
+    }
+  };
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -16,7 +44,13 @@ export default function Hero() {
     const activate = () => {
       if (vid.videoWidth > 0) {
         setHasVideo(true);
-        vid.play().catch(() => {});
+        if (heroInViewRef.current && !userMutedRef.current) {
+          attemptUnmutedPlay();
+        } else {
+          vid.muted = true;
+          setMuted(true);
+          vid.play().catch(() => {});
+        }
       }
     };
     const handleError = () => setHasVideo(false);
@@ -35,6 +69,47 @@ export default function Hero() {
     };
   }, []);
 
+  // Auto-mute when scrolling past the hero, and restore audio when returning (unless manually muted)
+  useEffect(() => {
+    const section = sectionRef.current;
+    const vid = videoRef.current;
+    if (!section || !vid || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry.isIntersecting;
+        heroInViewRef.current = visible;
+        if (!visible) {
+          vid.muted = true;
+          setMuted(true);
+        } else if (!userMutedRef.current && vid.videoWidth > 0) {
+          attemptUnmutedPlay();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // If browser blocked unmuted autoplay on initial load, unmute seamlessly on the first interaction anywhere
+  useEffect(() => {
+    const handleFirstGesture = (e) => {
+      if (e.target && e.target.closest && e.target.closest('[data-audio-toggle]')) return;
+      if (needsGestureRef.current && heroInViewRef.current && !userMutedRef.current) {
+        attemptUnmutedPlay();
+      }
+    };
+
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+  }, []);
+
   const handleAudioToggle = () => {
     if (!hasVideo) {
       setShowReelNote((prev) => !prev);
@@ -43,9 +118,12 @@ export default function Hero() {
     const vid = videoRef.current;
     if (!vid) return;
     const nextMuted = !muted;
+    userMutedRef.current = nextMuted;
+    needsGestureRef.current = false;
     vid.muted = nextMuted;
     setMuted(nextMuted);
     if (!nextMuted) {
+      vid.volume = 1;
       vid.play().catch(() => {});
     }
   };
@@ -53,6 +131,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      ref={sectionRef}
       className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#09061a] text-white"
     >
       {/* Seamless midnight-indigo base matching video edges when contained on desktop */}
@@ -192,6 +271,7 @@ export default function Hero() {
       <div className="absolute right-5 bottom-20 z-20 flex flex-col items-end sm:right-8 lg:bottom-24">
         <button
           type="button"
+          data-audio-toggle
           onClick={handleAudioToggle}
           className="group flex flex-col items-center gap-2 focus:outline-none"
           aria-label={hasVideo ? (muted ? 'Unmute hero video' : 'Mute hero video') : 'Hero video setup instructions'}

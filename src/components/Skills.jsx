@@ -4,7 +4,7 @@ import { skillGroups } from '../data/portfolio.js';
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative bg-gradient-to-b from-[#efeaff] via-[#ebe6ff] to-[#f4f0ff] bg-grid-50 py-24 sm:py-28">
+    <section id="skills" className="surface-lavender-b relative py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -18,7 +18,7 @@ export default function Skills() {
           <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#09061a] sm:text-5xl">
             Technologies I Work With
           </h2>
-          <p className="mt-4 text-base text-slate-600 sm:text-lg">
+          <p className="mt-4 text-base text-slate-700 sm:text-lg">
             Practical tools across AI/ML, full-stack web development, problem-solving, and shipping.
           </p>
         </motion.div>
@@ -31,7 +31,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: idx * 0.07 }}
-              className="group relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white/95 p-7 shadow-[0_10px_32px_rgba(76,29,149,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_22px_55px_rgba(109,40,217,0.2)]"
+              className="group relative overflow-hidden rounded-3xl border border-purple-300/70 bg-white/95 p-7 shadow-[0_14px_38px_rgba(76,29,149,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#c7d2fe] hover:shadow-[0_24px_55px_rgba(76,29,149,0.26)]"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gradient-to-br from-[#8b5cf6]/15 to-[#22d3ee]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"

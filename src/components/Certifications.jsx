@@ -27,7 +27,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="relative overflow-hidden bg-gradient-to-b from-[#efeaff] via-[#eae4ff] to-[#e6e0ff] bg-grid-80 py-24 sm:py-32"
+      className="surface-lavender-c relative overflow-hidden py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
@@ -42,7 +42,7 @@ export default function Certifications() {
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#09061a] sm:text-5xl">
               Professional Credentials
             </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-700 sm:text-base">
               Hover (or tap) any card to flip and open the verified Google Drive PDF certificate.
             </p>
           </motion.div>
@@ -115,7 +115,7 @@ export default function Certifications() {
                     }`}
                   >
                     {/* Front face */}
-                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[1.8rem] border border-purple-200/80 bg-white/95 p-6 pt-9 shadow-[0_14px_34px_rgba(76,29,149,0.08)]">
+                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[1.8rem] border border-purple-300/75 bg-white/95 p-6 pt-9 shadow-[0_14px_38px_rgba(76,29,149,0.14)]">
                       <div className="pin-hole absolute top-3.5 left-1/2 -translate-x-1/2" aria-hidden="true" />
                       <div>
                         <div className="flex items-center justify-between gap-2">

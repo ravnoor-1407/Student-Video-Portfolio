@@ -14,7 +14,7 @@ export default function Expertise() {
     <section
       id="expertise"
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-[#f4f0ff] via-[#f1ebff] to-[#efeaff] bg-grid-80 py-24 sm:py-32"
+      className="surface-lavender-a relative overflow-hidden py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header */}
@@ -33,7 +33,7 @@ export default function Expertise() {
               Code &amp; AI
             </span>
           </h2>
-          <p className="mt-4 text-base text-slate-600 sm:text-lg">
+          <p className="mt-4 text-base text-slate-700 sm:text-lg">
             Combining full-stack engineering, grounded RAG pipelines, and core computer science to
             ship reliable software.
           </p>
@@ -86,7 +86,7 @@ export default function Expertise() {
                   }`}
                 >
                   <article
-                    className={`group relative w-full max-w-md rounded-[2rem] border border-purple-200/80 bg-white/95 p-7 pt-9 shadow-[0_14px_45px_rgba(76,29,149,0.08)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_22px_55px_rgba(109,40,217,0.2)] ${item.tilt}`}
+                    className={`group relative w-full max-w-md rounded-[2rem] border border-purple-300/70 bg-white/95 p-7 pt-9 shadow-[0_16px_45px_rgba(76,29,149,0.14)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:border-[#6d28d9] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#c7d2fe] hover:shadow-[0_24px_55px_rgba(76,29,149,0.28)] ${item.tilt}`}
                   >
                     <div className="pin-hole absolute top-3.5 left-1/2 -translate-x-1/2" aria-hidden="true" />
                     <div className="flex items-center justify-between gap-3">

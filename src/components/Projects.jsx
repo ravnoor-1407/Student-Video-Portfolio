@@ -5,7 +5,7 @@ import { experienceHighlights, featuredProjects, systemLogs } from '../data/port
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative bg-gradient-to-b from-[#f4f0ff] via-[#f1ebff] to-[#efeaff] bg-grid-80 py-24 sm:py-32">
+    <section id="projects" className="surface-lavender-a relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Heading */}
         <motion.div
@@ -36,7 +36,7 @@ export default function Projects() {
               </svg>
             </span>
           </h2>
-          <p className="mt-5 text-base text-slate-600 sm:text-lg">
+          <p className="mt-5 text-base text-slate-700 sm:text-lg">
             Every public repository on GitHub in priority order — grounded AI, DSA mastery,
             full-stack logs, and Python tooling.
           </p>
@@ -51,10 +51,10 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.06 }}
-              className="group relative rounded-[2rem] border border-purple-200/80 bg-white/95 p-3.5 pt-8 shadow-[0_12px_36px_rgba(76,29,149,0.08)] transition-all duration-300 hover:scale-[1.015] hover:rotate-[0.6deg] hover:border-[#7c3aed] hover:bg-[#ede9fe] hover:shadow-[0_24px_60px_rgba(109,40,217,0.22)]"
+              className="group relative rounded-[2rem] border border-purple-300/75 bg-white/95 p-3.5 pt-8 shadow-[0_16px_42px_rgba(76,29,149,0.14)] transition-all duration-300 hover:scale-[1.015] hover:rotate-[0.6deg] hover:border-[#6d28d9] hover:bg-[#ddd6fe] hover:shadow-[0_26px_62px_rgba(76,29,149,0.28)]"
             >
               <div className="pin-hole absolute top-3 left-1/2 -translate-x-1/2" aria-hidden="true" />
-              <div className="flex h-full flex-col rounded-[1.5rem] bg-[#f5f2fc] p-6 transition-colors duration-300 group-hover:bg-[#e8e1ff]/90 sm:p-7">
+              <div className="flex h-full flex-col rounded-[1.5rem] bg-[#f3efff] p-6 transition-colors duration-300 group-hover:bg-[#ede9fe] sm:p-7">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#6d28d9]">
                   {project.kicker}
                 </p>
@@ -128,7 +128,7 @@ export default function Projects() {
           {experienceHighlights.map((exp) => (
             <div
               key={exp.role}
-              className="rounded-2xl border border-purple-200/80 bg-white/95 p-5 shadow-[0_8px_28px_rgba(76,29,149,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_16px_38px_rgba(109,40,217,0.18)]"
+              className="rounded-2xl border border-purple-300/75 bg-white/95 p-5 shadow-[0_12px_32px_rgba(76,29,149,0.11)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6d28d9] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#c7d2fe] hover:shadow-[0_18px_42px_rgba(76,29,149,0.24)]"
             >
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#6d28d9]">
                 {exp.period}
@@ -143,10 +143,10 @@ export default function Projects() {
         {/* System Logs & Other Repositories */}
         <div className="mt-20">
           <div className="flex items-center gap-4">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-slate-500 whitespace-nowrap">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#4c1d95] whitespace-nowrap">
               System Logs &amp; Portfolio Links
             </h3>
-            <div className="h-px w-full bg-slate-200" />
+            <div className="h-px w-full bg-purple-400/50" />
           </div>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {systemLogs.map((log) => (
@@ -155,7 +155,7 @@ export default function Projects() {
                 href={log.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col justify-between gap-4 rounded-2xl border border-purple-200/80 bg-white/95 p-5 shadow-[0_8px_24px_rgba(76,29,149,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_16px_36px_rgba(109,40,217,0.18)]"
+                className="group flex flex-col justify-between gap-4 rounded-2xl border border-purple-300/75 bg-white/95 p-5 shadow-[0_10px_28px_rgba(76,29,149,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6d28d9] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#c7d2fe] hover:shadow-[0_18px_40px_rgba(76,29,149,0.24)]"
               >
                 <div>
                   <p className="text-[15px] font-extrabold leading-snug text-[#09061a] group-hover:text-[#6d28d9]">

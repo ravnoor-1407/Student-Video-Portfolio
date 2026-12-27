@@ -140,7 +140,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Drop-in hero video layer (auto-activates when /assets/hero-video.mp4 is added) */}
+      {/* Full-bleed zoomed hero video layer with brightness & vibrancy boost */}
       <video
         ref={videoRef}
         src="/assets/hero-video.mp4"
@@ -150,7 +150,7 @@ export default function Hero() {
         muted={muted}
         playsInline
         preload="auto"
-        className={`hero-video-blend absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-contain md:object-right-bottom transition-opacity duration-700 ${
+        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-[68%_18%] brightness-[1.24] contrast-[1.06] saturate-[1.18] transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />
@@ -199,13 +199,9 @@ export default function Hero() {
         </div>
       )}
 
-      {/* Readability & edge-blend scrims so the video frame melts seamlessly into the hero */}
+      {/* Light readability scrim so video stays bright, vivid, and full-bleed */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06061a]/92 via-[#06061a]/50 to-[#06061a]/25 md:bg-gradient-to-r md:from-[#06061a] md:via-[#06061a]/55 md:to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 hidden h-28 bg-gradient-to-b from-[#06061a]/80 to-transparent md:block"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09061a]/72 via-[#09061a]/22 to-transparent md:bg-gradient-to-r md:from-[#09061a]/42 md:via-[#09061a]/12 md:to-transparent"
         aria-hidden="true"
       />
 
@@ -228,10 +224,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08 }}
-            className="font-display text-5xl font-bold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl"
+            className="font-display text-5xl font-bold leading-[1.06] tracking-tight drop-shadow-[0_4px_18px_rgba(9,6,26,0.45)] sm:text-6xl lg:text-7xl"
           >
             <span className="block text-white">{profile.headlineLine1}</span>
-            <span className="mt-1 block italic font-semibold text-[#c4b5fd]">
+            <span className="mt-1 block italic font-semibold text-[#e9d5ff]">
               {profile.headlineLine2}
             </span>
           </motion.h1>
@@ -240,7 +236,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-white/95 drop-shadow-[0_2px_10px_rgba(9,6,26,0.5)] sm:text-lg"
           >
             {profile.subtitle}
           </motion.p>
@@ -267,8 +263,8 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Right floating audio / reel button matching reference site */}
-      <div className="absolute right-5 bottom-20 z-20 flex flex-col items-end sm:right-8 lg:bottom-24">
+      {/* Right floating translucent glass audio toggle matching reference site */}
+      <div className="absolute right-5 top-[42%] z-20 flex -translate-y-1/2 flex-col items-end sm:right-10 md:top-[38%]">
         <button
           type="button"
           data-audio-toggle
@@ -276,18 +272,24 @@ export default function Hero() {
           className="group flex flex-col items-center gap-2 focus:outline-none"
           aria-label={hasVideo ? (muted ? 'Unmute hero video' : 'Mute hero video') : 'Hero video setup instructions'}
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#09061a] shadow-[0_12px_30px_rgba(124,58,237,0.4)] transition-transform group-hover:scale-105">
+          <span
+            className={`flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 group-hover:scale-105 md:h-16 md:w-16 ${
+              hasVideo && !muted
+                ? 'border-white bg-white text-[#4c1d95] shadow-[0_12px_30px_rgba(124,58,237,0.45)]'
+                : 'border-white/30 bg-black/25 text-white backdrop-blur-md hover:bg-white/20'
+            }`}
+          >
             {hasVideo ? (
               muted ? (
                 <VolumeX className="h-5 w-5" />
               ) : (
-                <Volume2 className="h-5 w-5 text-[#6d28d9]" />
+                <Volume2 className="h-5 w-5" />
               )
             ) : (
-              <Video className="h-5 w-5 text-[#6d28d9]" />
+              <Video className="h-5 w-5" />
             )}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/90 drop-shadow-[0_2px_8px_rgba(9,6,26,0.65)]">
             {hasVideo ? (muted ? 'Unmute Reel' : 'Mute Sound') : 'Add Video Reel'}
           </span>
         </button>

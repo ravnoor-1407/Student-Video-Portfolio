@@ -64,9 +64,11 @@ export default function Navbar() {
       : 'text-white/85 hover:text-[#22d3ee]';
 
   const ctaClasses =
-    tone === 'light'
-      ? 'bg-[#09061a] text-white hover:bg-[#6d28d9]'
-      : 'bg-white text-[#09061a] hover:bg-[#22d3ee]';
+    tone === 'hero'
+      ? 'border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white hover:text-[#4c1d95]'
+      : tone === 'light'
+        ? 'bg-[#09061a] text-white hover:bg-[#6d28d9]'
+        : 'bg-white text-[#09061a] hover:bg-[#22d3ee]';
 
   return (
     <>

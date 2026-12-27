@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -21,10 +21,10 @@ const FILTERS = [
 const matchesFilter = (cert, filterId) => {
   if (filterId === 'all') return true;
   const cat = cert.category.toUpperCase();
-  if (filterId === 'ai') return cat.includes('IBM') || cat.includes('AI') || cat.includes('GEN AI') || cat.includes('DATA SCIENCE');
-  if (filterId === 'internship') return cat.includes('INTERNSHIP') || cat.includes('TRAINING') || cat.includes('CDP');
-  if (filterId === 'coding') return cat.includes('C++') || cat.includes('PYTHON') || cat.includes('CODING');
-  if (filterId === 'hackathon') return cat.includes('HACKATHON');
+  if (filterId === 'ai') return /\b(IBM|AI|GEN AI|AGENTIC AI|DATA SCIENCE)\b/.test(cat);
+  if (filterId === 'internship') return /\b(INTERNSHIP|TRAINING|CDP)\b/.test(cat);
+  if (filterId === 'coding') return /\b(C\+\+|PYTHON|CODING)\b/.test(cat) || cat.includes('C++');
+  if (filterId === 'hackathon') return /\bHACKATHON\b/.test(cat);
   return true;
 };
 
@@ -120,14 +120,34 @@ export default function Certifications() {
     [activeFilter]
   );
 
+  // Build seamless loop track with consistent speed across every filter
+  const { trackItems, durationSec, isSingle } = useMemo(() => {
+    if (filteredCerts.length <= 1) {
+      return { trackItems: filteredCerts, durationSec: 14, isSingle: true };
+    }
+    const repeatHalf = Math.max(1, Math.ceil(6 / filteredCerts.length));
+    const half = Array.from({ length: repeatHalf }, () => filteredCerts).flat();
+    return {
+      trackItems: [...half, ...half],
+      durationSec: Math.max(20, Math.round(half.length * 3.4)),
+      isSingle: false,
+    };
+  }, [filteredCerts]);
+
+  // Reset horizontal scroll position and resume slider whenever filter changes
+  useEffect(() => {
+    if (scrollerRef.current) {
+      scrollerRef.current.scrollLeft = 0;
+    }
+    setPaused(false);
+    setFlippedKey(null);
+  }, [activeFilter]);
+
   const nudgeScroll = (dir) => {
     setPaused(true);
     if (!scrollerRef.current) return;
     scrollerRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
   };
-
-  // Duplicate list for seamless infinite CSS marquee scrolling when viewing All
-  const trackItems = [...certifications, ...certifications];
 
   return (
     <section
@@ -152,8 +172,8 @@ export default function Certifications() {
             </p>
           </motion.div>
 
-          {activeFilter === 'all' && (
-            <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5">
+            {!isSingle && (
               <button
                 type="button"
                 onClick={() => nudgeScroll(-1)}
@@ -162,14 +182,16 @@ export default function Certifications() {
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? 'Resume marquee' : 'Pause marquee'}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300 bg-white/90 text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
-              >
-                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Resume marquee' : 'Pause marquee'}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300 bg-white/90 text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
+            >
+              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>
+            {!isSingle && (
               <button
                 type="button"
                 onClick={() => nudgeScroll(1)}
@@ -178,8 +200,8 @@ export default function Certifications() {
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* Category Filter Pills */}
@@ -197,10 +219,7 @@ export default function Certifications() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => {
-                  setActiveFilter(f.id);
-                  setFlippedKey(null);
-                }}
+                onClick={() => setActiveFilter(f.id)}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
                   isActive
                     ? 'border-[#5b21b6] bg-[#5b21b6] text-white shadow-[0_8px_22px_rgba(91,33,182,0.3)]'
@@ -221,51 +240,36 @@ export default function Certifications() {
         </div>
       </div>
 
-      {/* Marquee for All, crisp centered grid when filtered */}
-      {activeFilter === 'all' ? (
-        <div className="relative mt-10">
-          <svg
-            className="pointer-events-none absolute top-5 left-0 w-full h-12 text-purple-300"
-            viewBox="0 0 1440 48"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 12 Q360 44 720 14 T1440 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="8 8"
-            />
-          </svg>
+      {/* Consistent animated curved-string slider for EVERY filter */}
+      <div className="relative mt-10">
+        <svg
+          className="pointer-events-none absolute top-5 left-0 w-full h-12 text-purple-300"
+          viewBox="0 0 1440 48"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 12 Q360 44 720 14 T1440 18"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeDasharray="8 8"
+          />
+        </svg>
 
+        <div
+          ref={scrollerRef}
+          className={`marquee-viewport overflow-x-auto pb-8 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            paused ? 'is-paused' : ''
+          }`}
+        >
           <div
-            ref={scrollerRef}
-            className={`marquee-viewport overflow-x-auto pb-8 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-              paused ? 'is-paused' : ''
-            }`}
+            key={activeFilter}
+            className={`${isSingle ? 'marquee-track-single' : 'marquee-track'} gap-6 px-6`}
+            style={{ animationDuration: `${durationSec}s` }}
           >
-            <div className="marquee-track gap-6 px-6">
-              {trackItems.map((cert, index) => {
-                const cardKey = `${cert.id}-${index}`;
-                return (
-                  <CertCard
-                    key={cardKey}
-                    cert={cert}
-                    cardKey={cardKey}
-                    isFlipped={flippedKey === cardKey}
-                    onToggle={setFlippedKey}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mx-auto mt-10 max-w-6xl px-5 pb-6 sm:px-8">
-          <div className="flex flex-wrap justify-center gap-6">
-            {filteredCerts.map((cert) => {
-              const cardKey = `filtered-${cert.id}`;
+            {trackItems.map((cert, index) => {
+              const cardKey = `${activeFilter}-${cert.id}-${index}`;
               return (
                 <CertCard
                   key={cardKey}
@@ -278,7 +282,7 @@ export default function Certifications() {
             })}
           </div>
         </div>
-      )}
+      </div>
 
       <div className="mt-4 text-center">
         <a

@@ -159,6 +159,44 @@ body {
   animation-play-state: paused;
 }
 
+/* Smooth slider glide when a filtered category has only a single certificate */
+@keyframes singleCardGlide {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc(100vw - 360px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-single {
+  display: flex;
+  width: max-content;
+  animation: singleCardGlide 14s ease-in-out infinite;
+}
+
+.marquee-viewport:hover .marquee-track-single,
+.marquee-viewport.is-paused .marquee-track-single {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  @keyframes singleCardGlide {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(calc(100vw - 310px));
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
 /* Soft left-edge feather so contained desktop hero video melts into midnight indigo */
 @media (min-width: 768px) {
   .hero-video-blend {
@@ -178,7 +216,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-float-orb,
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-single {
     animation: none;
   }
 }

@@ -13,16 +13,24 @@ export default function Hero() {
     const vid = videoRef.current;
     if (!vid) return;
 
-    const handleCanPlay = () => {
-      setHasVideo(true);
-      vid.play().catch(() => {});
+    const activate = () => {
+      if (vid.videoWidth > 0) {
+        setHasVideo(true);
+        vid.play().catch(() => {});
+      }
     };
     const handleError = () => setHasVideo(false);
 
-    vid.addEventListener('canplay', handleCanPlay);
+    if (vid.readyState >= 2) {
+      activate();
+    }
+
+    vid.addEventListener('loadeddata', activate);
+    vid.addEventListener('canplay', activate);
     vid.addEventListener('error', handleError);
     return () => {
-      vid.removeEventListener('canplay', handleCanPlay);
+      vid.removeEventListener('loadeddata', activate);
+      vid.removeEventListener('canplay', activate);
       vid.removeEventListener('error', handleError);
     };
   }, []);
@@ -56,8 +64,8 @@ export default function Hero() {
         loop
         muted={muted}
         playsInline
-        preload="metadata"
-        className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+        preload="auto"
+        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-top transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />
@@ -106,9 +114,9 @@ export default function Hero() {
         </div>
       )}
 
-      {/* Left-side readability scrim */}
+      {/* Readability scrim: bottom-up on mobile so portrait shines above, left-to-right on desktop */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09061a]/92 via-[#09061a]/65 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09061a]/92 via-[#09061a]/55 to-[#09061a]/20 md:bg-gradient-to-r md:from-[#09061a]/92 md:via-[#09061a]/55 md:to-transparent"
         aria-hidden="true"
       />
 

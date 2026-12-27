@@ -8,7 +8,7 @@ import {
   Play,
   ShieldCheck,
 } from 'lucide-react';
-import { certifications, profile } from '../data/portfolio.js';
+import { useLiveProfile } from '../context/LiveProfileContext.jsx';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -110,6 +110,7 @@ function CertCard({ cert, cardKey, isFlipped, onToggle, className = 'w-[270px] s
 }
 
 export default function Certifications() {
+  const { certifications, profile } = useLiveProfile();
   const scrollerRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [flippedKey, setFlippedKey] = useState(null);
@@ -117,7 +118,7 @@ export default function Certifications() {
 
   const filteredCerts = useMemo(
     () => certifications.filter((c) => matchesFilter(c, activeFilter)),
-    [activeFilter]
+    [activeFilter, certifications]
   );
 
   const nudgeScroll = (dir) => {

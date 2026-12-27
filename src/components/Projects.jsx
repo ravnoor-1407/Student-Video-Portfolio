@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Eye, Globe, X } from 'lucide-react';
-import { experienceHighlights, featuredProjects, systemLogs } from '../data/portfolio.js';
+import { experienceHighlights, systemLogs } from '../data/portfolio.js';
+import { useLiveProfile } from '../context/LiveProfileContext.jsx';
 
 export default function Projects() {
+  const { projects: featuredProjects } = useLiveProfile();
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {

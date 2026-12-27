@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { profile } from '../data/portfolio.js';
+import { useLiveProfile } from '../context/LiveProfileContext.jsx';
 
 const badges = ['React', 'Python', 'FastAPI', 'C++'];
 
 export default function About() {
+  const { profile } = useLiveProfile();
   return (
     <section
       id="about"

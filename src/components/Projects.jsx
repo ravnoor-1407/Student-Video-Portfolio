@@ -1,9 +1,25 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Globe } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Eye, Globe, X } from 'lucide-react';
 import { experienceHighlights, featuredProjects, systemLogs } from '../data/portfolio.js';
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedProject]);
+
   return (
     <section id="projects" className="surface-lavender-a relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -42,7 +58,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        {/* Pinned Featured Project Grid (2x2 on desktop for balanced 4 real repos) */}
+        {/* Pinned Featured Project Grid */}
         <div className="mt-16 grid grid-cols-1 gap-7 md:grid-cols-2">
           {featuredProjects.map((project, idx) => (
             <motion.article
@@ -95,7 +111,15 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200/80">
+                <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200/80">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-purple-300 bg-white px-4 py-2 text-xs font-bold text-[#4c1d95] transition-colors hover:border-[#6d28d9] hover:bg-[#5b21b6] hover:text-white"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Preview
+                  </button>
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
@@ -181,6 +205,106 @@ export default function Projects() {
           Shipping practical systems, one commit at a time...
         </p>
       </div>
+
+      {/* Interactive Project Preview Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            key="project-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#09061a]/75 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+          >
+            <motion.div
+              key="project-modal-card"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.24 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xl rounded-[2rem] border border-purple-400/50 bg-gradient-to-br from-[#0e0a24] via-[#1b1240] to-[#09061a] p-7 text-white shadow-[0_30px_90px_rgba(9,6,26,0.65)] sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project preview"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/80 transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#22d3ee]">
+                {selectedProject.kicker}
+              </p>
+              <h3
+                id="project-modal-title"
+                className="mt-2 pr-10 font-display text-3xl font-bold text-white"
+              >
+                {selectedProject.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-[15px]">
+                {selectedProject.description}
+              </p>
+
+              <div className="mt-5 rounded-2xl border border-white/15 bg-white/5 p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c4b5fd]">
+                  Verified Snapshot
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-white">
+                  {selectedProject.metrics}
+                </p>
+                {selectedProject.leetcodeBar && (
+                  <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+                    <div className="bg-emerald-400" style={{ width: `${(11 / 19) * 100}%` }} />
+                    <div className="bg-amber-400" style={{ width: `${(7 / 19) * 100}%` }} />
+                    <div className="bg-rose-400" style={{ width: `${(1 / 19) * 100}%` }} />
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {selectedProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#8b5cf6]/45 bg-[#5b21b6]/35 px-3 py-1 font-mono text-[11px] font-semibold text-[#e9d5ff]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#22d3ee] px-5 py-2.5 text-xs font-bold text-[#09061a] transition-colors hover:bg-white"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                    Open Live Demo
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+                >
+                  View Repository
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

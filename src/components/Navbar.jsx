@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { profile } from '../data/portfolio.js';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -95,7 +96,16 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href={profile.links.editorialPortfolio}
+              target="_blank"
+              rel="noreferrer"
+              className={`inline-flex items-center gap-1 rounded-full border border-current/25 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${linkClasses} hover:border-current/60`}
+            >
+              Editorial
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
             <a
               href="#contact"
               className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${ctaClasses}`}
@@ -159,13 +169,25 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-6 block w-full rounded-full bg-white py-3 text-center text-sm font-bold text-[#4c1d95] hover:bg-[#22d3ee] hover:text-[#09061a] transition-colors"
-              >
-                Hire Me
-              </a>
+              <div className="mt-6 flex flex-col gap-3">
+                <a
+                  href="#contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="block w-full rounded-full bg-white py-3 text-center text-sm font-bold text-[#4c1d95] hover:bg-[#22d3ee] hover:text-[#09061a] transition-colors"
+                >
+                  Hire Me
+                </a>
+                <a
+                  href={profile.links.editorialPortfolio}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/30 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white/90 hover:border-[#22d3ee] hover:text-[#22d3ee] transition-colors"
+                >
+                  Editorial Portfolio
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </motion.div>
           </>
         )}

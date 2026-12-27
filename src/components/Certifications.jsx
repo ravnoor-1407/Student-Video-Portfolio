@@ -28,10 +28,10 @@ const matchesFilter = (cert, filterId) => {
   return true;
 };
 
-function CertCard({ cert, cardKey, isFlipped, onToggle }) {
+function CertCard({ cert, cardKey, isFlipped, onToggle, className = 'w-[270px] shrink-0 sm:w-[290px]' }) {
   return (
     <div
-      className="cert-card-wrap perspective-1000 w-[270px] shrink-0 sm:w-[290px]"
+      className={`cert-card-wrap perspective-1000 ${className}`}
       onClick={() => onToggle(isFlipped ? null : cardKey)}
     >
       <div
@@ -263,7 +263,15 @@ export default function Certifications() {
         </div>
       ) : (
         <div className="mx-auto mt-10 max-w-6xl px-5 pb-6 sm:px-8">
-          <div className="flex flex-wrap justify-center gap-6">
+          <div
+            className={`grid gap-6 ${
+              filteredCerts.length === 1
+                ? 'mx-auto max-w-sm grid-cols-1'
+                : filteredCerts.length === 2
+                  ? 'mx-auto max-w-2xl grid-cols-1 sm:grid-cols-2'
+                  : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+            }`}
+          >
             {filteredCerts.map((cert) => {
               const cardKey = `filtered-${cert.id}`;
               return (
@@ -273,6 +281,7 @@ export default function Certifications() {
                   cardKey={cardKey}
                   isFlipped={flippedKey === cardKey}
                   onToggle={setFlippedKey}
+                  className="w-full"
                 />
               );
             })}

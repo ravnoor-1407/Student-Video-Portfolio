@@ -239,8 +239,8 @@ export const certifications = [
   {
     id: '08',
     category: 'CDP · SCHOOL',
-    title: 'CDP Training Certificate (by School)',
-    issuer: 'Swami Sant Dass Public School',
+    title: 'CDP Appreciation Certificate',
+    issuer: 'Government Senior Secondary School, Jagatpur Jattan',
     date: '2026',
     pdfUrl: 'https://drive.google.com/file/d/10WbNrTOZK25Kqf1jMRLJCZmap3WTrNIq/view',
   },

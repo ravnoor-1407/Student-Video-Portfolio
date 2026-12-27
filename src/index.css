@@ -42,31 +42,31 @@ body {
   background-size: 50px 50px;
 }
 
-/* Unmistakable pastel purple/indigo section themes (so CSS always applies cleanly) */
+/* Soft-medium purple & indigo section themes (balanced — not too light, not too dark) */
 .surface-lavender-a {
-  background-color: #ddd6fe;
+  background-color: #c4b5fd;
   background-image:
-    linear-gradient(to right, rgba(76, 29, 149, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(76, 29, 149, 0.1) 1px, transparent 1px),
-    linear-gradient(180deg, #ddd6fe 0%, #e4dcff 52%, #d4d8fc 100%);
+    linear-gradient(to right, rgba(76, 29, 149, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 29, 149, 0.13) 1px, transparent 1px),
+    linear-gradient(180deg, #c4b5fd 0%, #ccbaff 52%, #bdb2fc 100%);
   background-size: 80px 80px, 80px 80px, 100% 100%;
 }
 
 .surface-lavender-b {
-  background-color: #d4d8fc;
+  background-color: #bdb2fc;
   background-image:
-    linear-gradient(to right, rgba(67, 56, 202, 0.095) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(67, 56, 202, 0.095) 1px, transparent 1px),
-    linear-gradient(180deg, #d4d8fc 0%, #dbd4fe 52%, #ddd6fe 100%);
+    linear-gradient(to right, rgba(67, 56, 202, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 56, 202, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, #bdb2fc 0%, #c8beff 52%, #b9a8fd 100%);
   background-size: 50px 50px, 50px 50px, 100% 100%;
 }
 
 .surface-lavender-c {
-  background-color: #ddd6fe;
+  background-color: #b9a8fd;
   background-image:
-    linear-gradient(to right, rgba(76, 29, 149, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(76, 29, 149, 0.1) 1px, transparent 1px),
-    linear-gradient(180deg, #ddd6fe 0%, #d2d6fc 55%, #cfc7fc 100%);
+    linear-gradient(to right, rgba(76, 29, 149, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 29, 149, 0.13) 1px, transparent 1px),
+    linear-gradient(180deg, #b9a8fd 0%, #c3b5fe 55%, #aea2fa 100%);
   background-size: 80px 80px, 80px 80px, 100% 100%;
 }
 

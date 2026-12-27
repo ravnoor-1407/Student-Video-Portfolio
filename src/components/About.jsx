@@ -132,7 +132,7 @@ export default function About() {
         <svg viewBox="0 0 1440 90" fill="none" className="block h-14 w-full sm:h-20" preserveAspectRatio="none">
           <path
             d="M0,45 C320,98 1120,-10 1440,52 L1440,90 L0,90 Z"
-            fill="#ddd6fe"
+            fill="#c4b5fd"
           />
         </svg>
       </div>

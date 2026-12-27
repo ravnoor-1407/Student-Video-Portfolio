@@ -56,7 +56,7 @@ export default function Navbar() {
         ? 'bg-[#5b21b6]/90 backdrop-blur-xl text-white border-white/15'
         : tone === 'dark'
           ? 'bg-[#09061a]/85 backdrop-blur-xl text-white border-white/10'
-          : 'bg-[#ddd6fe]/88 backdrop-blur-xl text-[#0b1020] border-purple-500/25 shadow-[0_4px_30px_rgba(76,29,149,0.1)]';
+          : 'bg-[#c4b5fd]/88 backdrop-blur-xl text-[#0b1020] border-purple-700/25 shadow-[0_4px_30px_rgba(76,29,149,0.12)]';
 
   const linkClasses =
     tone === 'light'

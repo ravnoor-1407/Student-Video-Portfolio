@@ -19,7 +19,7 @@ export default function Projects() {
           </span>
           <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#09061a] sm:text-5xl">
             Projects That Define{' '}
-            <span className="relative inline-block italic font-semibold text-[#6d28d9]">
+            <span className="relative inline-block italic font-semibold text-[#5b21b6]">
               My Journey
               <svg
                 className="pointer-events-none absolute -bottom-2 left-0 w-full"

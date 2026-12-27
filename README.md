@@ -28,7 +28,7 @@ To understand the codebase, the reader should be familiar with the following con
 * **Bottom-to-Top Fill Wipe Preloader:** Opens on a royal purple radial curtain (`#5b21b6` → `#3b0764`) with **`Ravnoor.`** in Playfair Display filling upward via `clip-path` in crisp white with a cyan (`#22d3ee`) dot (`~1.55 s`, honoring `prefers-reduced-motion`).
 * **Full-Bleed Hero Video Stage:** Plays a looping `8.0 s` intro reel (`hero-video.mp4`, `1344×768` H.264 + AAC) at natural scale (`object-cover object-[79%_top] md:object-[68%_18%]`) with a subtle brightness lift (`brightness-[1.08] contrast-[1.02] saturate-[1.02]`), a light readability scrim, and a fallback studio portrait if the video is unavailable.
 * **Smart Hero Audio Control:** Attempts unmuted playback on load (with muted fallback + first-interaction unmute for strict browsers), offers a translucent glass audio toggle button on the right, auto-mutes when scrolling past `#home`, and restores audio when returning unless manually muted.
-* **Soft Ambient Background Music:** Plays a looping ambient MP3 (`ambient-music.mp3`, `02:06`, `320 kbps`, `preload="metadata"`) once you scroll past the hero section. Capped at a whisper-soft **`14%` default volume** with smooth ease-in-out fade-in (`1.4 s`) and fade-out (`0.65 s`), plus a bottom-right **`Ambient On` / `Play Music`** pill with animated equalizer bars and an expandable volume slider (`0%–40%`).
+* **Soft Ambient Background Music:** Plays a looping ambient MP3 (`ambient-music.mp3`, `02:06`, `256 kbps`, `preload="metadata"`) once you scroll past the hero section. Capped at a whisper-soft **`14%` default volume** with smooth ease-in-out fade-in (`1.4 s`) and fade-out (`0.65 s`), plus a bottom-right **`Ambient On` / `Play Music`** pill with animated equalizer bars and an expandable volume slider (`0%–40%`).
 * **Bidirectional Portfolio Switcher:** Navbar link (`Editorial ↗`) connecting directly to my GitHub Pages editorial portfolio (and `Video Portfolio ↗` on Pages linking right back).
 * **Balanced Purple & Indigo Theme:** Features cohesive soft-medium purple/indigo architectural graph-paper surfaces (`#c4b5fd` → `#bdb2fc` → `#aea2fa`), crisp Playfair Display headings, Space Mono metadata labels, branded **`R.`** SVG favicon, and purple border/glow hover states across cards.
 * **Scroll-Aware Navigation:** Fixed glassmorphic navbar that adapts its surface and button styles across the hero (translucent glass `Hire Me` pill), purple About band, lavender sections, and dark Contact panel, plus a responsive mobile drawer.
@@ -79,7 +79,7 @@ Student-Video-Portfolio/
 ├── public/
 │   ├── favicon.svg                           # Branded purple/cyan "R." tab icon
 │   └── assets/
-│       ├── ambient-music.mp3                 # Looping ambience track (02:06, 320 kbps, 9.08 MB)
+│       ├── ambient-music.mp3                 # Looping ambience track (02:06, 256 kbps, 3.87 MB)
 │       ├── hero-video.mp4                    # 8.0s hero intro reel (1344×768, H.264 + AAC)
 │       ├── ravnoor-kaur.jpeg                 # Lanyard ID badge & fallback portrait
 │       └── ravnoor-portrait-editorial.jpg    # Video poster & social preview image

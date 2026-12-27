@@ -144,7 +144,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Full-bleed closer-zoomed hero video with gentle, natural brightness lift */}
+      {/* Full-bleed hero video at natural scale and gentle brightness lift */}
       <video
         ref={videoRef}
         src="/assets/hero-video.mp4"
@@ -154,7 +154,7 @@ export default function Hero() {
         muted={muted}
         playsInline
         preload="auto"
-        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-[72%_20%] md:scale-[1.26] md:origin-[82%_40%] brightness-[1.08] contrast-[1.02] saturate-[1.02] transition-opacity duration-700 ${
+        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-[68%_18%] brightness-[1.08] contrast-[1.02] saturate-[1.02] transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />

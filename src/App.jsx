@@ -10,6 +10,7 @@ import Projects from './components/Projects.jsx';
 import Certifications from './components/Certifications.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import AmbientMusic from './components/AmbientMusic.jsx';
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -29,6 +30,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <AmbientMusic />
       </div>
     </MotionConfig>
   );

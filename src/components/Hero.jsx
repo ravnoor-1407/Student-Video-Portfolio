@@ -103,9 +103,13 @@ export default function Hero() {
     };
 
     window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('touchend', handleFirstGesture, { passive: true });
+    window.addEventListener('click', handleFirstGesture, { passive: true });
     window.addEventListener('keydown', handleFirstGesture, { passive: true });
     return () => {
       window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('touchend', handleFirstGesture);
+      window.removeEventListener('click', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
     };
   }, []);
@@ -140,7 +144,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Full-bleed zoomed hero video layer with brightness & vibrancy boost */}
+      {/* Full-bleed closer-zoomed hero video with gentle, natural brightness lift */}
       <video
         ref={videoRef}
         src="/assets/hero-video.mp4"
@@ -150,7 +154,7 @@ export default function Hero() {
         muted={muted}
         playsInline
         preload="auto"
-        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-[68%_18%] brightness-[1.24] contrast-[1.06] saturate-[1.18] transition-opacity duration-700 ${
+        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-[72%_20%] md:scale-[1.26] md:origin-[82%_40%] brightness-[1.08] contrast-[1.02] saturate-[1.02] transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />
@@ -264,7 +268,7 @@ export default function Hero() {
       </div>
 
       {/* Right floating translucent glass audio toggle matching reference site */}
-      <div className="absolute right-5 top-[42%] z-20 flex -translate-y-1/2 flex-col items-end sm:right-10 md:top-[38%]">
+      <div className="absolute right-4 top-[42%] z-20 flex -translate-y-1/2 flex-col items-end sm:right-6 md:top-[38%]">
         <button
           type="button"
           data-audio-toggle

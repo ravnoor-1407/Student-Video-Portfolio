@@ -14,7 +14,7 @@ export default function Expertise() {
     <section
       id="expertise"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white bg-grid-80 py-24 sm:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-[#f4f0ff] via-[#f1ebff] to-[#efeaff] bg-grid-80 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header */}
@@ -86,7 +86,7 @@ export default function Expertise() {
                   }`}
                 >
                   <article
-                    className={`relative w-full max-w-md rounded-[2rem] border border-slate-200/90 bg-white p-7 pt-9 shadow-[0_14px_45px_rgba(9,6,26,0.06)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:border-[#8b5cf6] hover:shadow-[0_20px_50px_rgba(109,40,217,0.14)] ${item.tilt}`}
+                    className={`group relative w-full max-w-md rounded-[2rem] border border-purple-200/80 bg-white/95 p-7 pt-9 shadow-[0_14px_45px_rgba(76,29,149,0.08)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_22px_55px_rgba(109,40,217,0.2)] ${item.tilt}`}
                   >
                     <div className="pin-hole absolute top-3.5 left-1/2 -translate-x-1/2" aria-hidden="true" />
                     <div className="flex items-center justify-between gap-3">
@@ -107,7 +107,7 @@ export default function Expertise() {
                       {item.highlights.map((chip) => (
                         <span
                           key={chip}
-                          className="rounded-full bg-[#f4f3fa] px-3 py-1 font-mono text-[11px] font-semibold text-[#4c1d95]"
+                          className="rounded-full bg-[#f4f3fa] px-3 py-1 font-mono text-[11px] font-semibold text-[#4c1d95] transition-colors group-hover:bg-white/90"
                         >
                           {chip}
                         </span>

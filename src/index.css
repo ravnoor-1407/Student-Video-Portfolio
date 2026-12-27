@@ -27,18 +27,18 @@ body {
   font-family: "Playfair Display", Georgia, serif;
 }
 
-/* Subtle architectural graph-paper grids matching reference */
+/* Subtle architectural graph-paper grids tuned for pastel lavender surfaces */
 .bg-grid-80 {
   background-image:
-    linear-gradient(to right, rgba(109, 40, 217, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(109, 40, 217, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(109, 40, 217, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 40, 217, 0.085) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 
 .bg-grid-50 {
   background-image:
-    linear-gradient(to right, rgba(11, 16, 32, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 16, 32, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(76, 29, 149, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 29, 149, 0.075) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 

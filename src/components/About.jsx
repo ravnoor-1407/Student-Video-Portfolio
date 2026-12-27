@@ -115,7 +115,7 @@ export default function About() {
             {profile.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/15 bg-[#09061a]/30 px-4 py-3.5 backdrop-blur-sm"
+                className="rounded-2xl border border-white/15 bg-[#09061a]/30 px-4 py-3.5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#22d3ee]/70 hover:bg-[#4c1d95]/55"
               >
                 <p className="text-2xl font-black text-white">{stat.value}</p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70">
@@ -132,7 +132,7 @@ export default function About() {
         <svg viewBox="0 0 1440 90" fill="none" className="block h-14 w-full sm:h-20" preserveAspectRatio="none">
           <path
             d="M0,45 C320,98 1120,-10 1440,52 L1440,90 L0,90 Z"
-            fill="#ffffff"
+            fill="#f4f0ff"
           />
         </svg>
       </div>

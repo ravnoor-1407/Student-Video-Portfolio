@@ -4,7 +4,7 @@ import { skillGroups } from '../data/portfolio.js';
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative bg-white bg-grid-50 py-24 sm:py-28">
+    <section id="skills" className="relative bg-gradient-to-b from-[#efeaff] via-[#ebe6ff] to-[#f4f0ff] bg-grid-50 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -31,7 +31,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: idx * 0.07 }}
-              className="group relative overflow-hidden rounded-3xl border border-slate-900/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8b5cf6]/50 hover:shadow-[0_22px_50px_rgba(109,40,217,0.12)]"
+              className="group relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white/95 p-7 shadow-[0_10px_32px_rgba(76,29,149,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#7c3aed] hover:bg-gradient-to-br hover:from-[#ede9fe] hover:to-[#e0e7ff] hover:shadow-[0_22px_55px_rgba(109,40,217,0.2)]"
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gradient-to-br from-[#8b5cf6]/15 to-[#22d3ee]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
@@ -48,7 +48,7 @@ export default function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="cursor-default rounded-full border border-slate-200 bg-[#f7f6fc] px-4 py-1.5 text-sm font-semibold text-slate-800 transition-colors hover:border-[#8b5cf6] hover:bg-[#6d28d9]/10 hover:text-[#6d28d9]"
+                    className="cursor-default rounded-full border border-purple-200/70 bg-[#f6f3ff] px-4 py-1.5 text-sm font-semibold text-slate-800 transition-colors group-hover:bg-white/85 hover:!border-[#6d28d9] hover:!bg-[#6d28d9] hover:!text-white"
                   >
                     {skill}
                   </span>

@@ -27,7 +27,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="relative overflow-hidden bg-white bg-grid-80 py-24 sm:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-[#efeaff] via-[#eae4ff] to-[#e6e0ff] bg-grid-80 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
@@ -52,7 +52,7 @@ export default function Certifications() {
               type="button"
               onClick={() => nudgeScroll(-1)}
               aria-label="Scroll Left"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300 bg-white/90 text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -60,7 +60,7 @@ export default function Certifications() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Resume marquee' : 'Pause marquee'}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300 bg-white/90 text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
             >
               {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>
@@ -68,7 +68,7 @@ export default function Certifications() {
               type="button"
               onClick={() => nudgeScroll(1)}
               aria-label="Scroll Right"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-300 bg-white/90 text-[#09061a] shadow-sm transition-colors hover:border-[#6d28d9] hover:bg-[#6d28d9] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -115,7 +115,7 @@ export default function Certifications() {
                     }`}
                   >
                     {/* Front face */}
-                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[1.8rem] border border-slate-200 bg-white p-6 pt-9 shadow-[0_14px_34px_rgba(9,6,26,0.06)]">
+                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-[1.8rem] border border-purple-200/80 bg-white/95 p-6 pt-9 shadow-[0_14px_34px_rgba(76,29,149,0.08)]">
                       <div className="pin-hole absolute top-3.5 left-1/2 -translate-x-1/2" aria-hidden="true" />
                       <div>
                         <div className="flex items-center justify-between gap-2">

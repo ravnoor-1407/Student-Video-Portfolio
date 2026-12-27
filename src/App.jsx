@@ -16,7 +16,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#0b1020]">
+      <div className="min-h-screen bg-[#f4f0ff] text-[#0b1020]">
         {!loaded && <Preloader onFinish={() => setLoaded(true)} />}
         <Navbar />
         <main>

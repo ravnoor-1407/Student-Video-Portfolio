@@ -11,55 +11,62 @@
 
 
 ## 📖 About
-**Student Video Portfolio** is an interactive, video-first portfolio built using React, Vite, Tailwind CSS v4, and Framer Motion. It presents my projects, internships, technical skills, and verified certifications through a cinematic looping hero reel, pastel lavender/indigo surfaces, Playfair Display headings, scroll-driven animations, and a live direct-to-Gmail contact form.  
+**Student Video Portfolio** is an interactive, video-first portfolio built using React 18, Vite 6, Tailwind CSS v4, and Framer Motion 12. It showcases my projects, internships, technical skills, and verified certifications through a bottom-to-top animated entrance preloader, a full-bleed looping hero reel, soft ambient background music after the hero section, balanced soft-medium purple/indigo surfaces, Playfair Display headings, scroll-driven animations, and a live direct-to-Gmail contact form.  
 This project was created to complement my static editorial portfolio with a modern, motion-rich web experience deployed on Vercel.
 
 
 ## 🧠 Prerequisite Knowledge
 To understand the codebase, the reader should be familiar with the following concepts:
-* **HTML, CSS & JavaScript (ES6+):** Semantic markup, modules, async/await, and DOM events.
+* **HTML, CSS & JavaScript (ES6+):** Semantic markup, ES modules, async/await, and DOM events.
 * **React Fundamentals:** Functional components, props, `useState`, `useEffect`, and `useRef`.
-* **Tailwind CSS:** Utility-first styling, responsive breakpoints, and custom CSS layers.
-* **Browser APIs:** HTML5 `<video>` playback rules, `IntersectionObserver`, and `fetch`.
+* **Tailwind CSS v4:** Utility-first styling, responsive breakpoints, `@theme` tokens, and custom CSS classes.
+* **Browser Media & Observer APIs:** HTML5 `<video>` / `<audio>` playback rules, `IntersectionObserver`, `requestAnimationFrame`, and `fetch`.
 * **Node.js & npm:** Installing packages and running Vite dev/build scripts.
 
 
 ## 🚀 Features
-* **Cinematic Hero Video Stage:** Plays a looping `8.0 s` intro reel (`hero-video.mp4`) with seamless desktop edge blending, mobile portrait framing, and a fallback studio portrait if the video is missing.
-* **Smart Audio Control:** Attempts unmuted playback on load (with muted fallback + first-interaction unmute for strict browsers), auto-mutes when scrolling past the hero, and restores audio when returning unless manually muted.
-* **Scroll-Aware Navigation:** Fixed glassmorphic navbar that adapts its colors across the hero, purple About band, pastel lavender sections, and dark Contact panel, plus a responsive mobile drawer.
+* **Bottom-to-Top Fill Wipe Preloader:** Opens on a royal purple radial curtain (`#5b21b6` → `#3b0764`) with **`Ravnoor.`** in Playfair Display filling upward via `clip-path` in crisp white with a cyan (`#22d3ee`) dot (`~1.55 s`, honoring `prefers-reduced-motion`).
+* **Full-Bleed Hero Video Stage:** Plays a looping `8.0 s` intro reel (`hero-video.mp4`, `1344×768` H.264 + AAC) at natural scale (`object-cover object-[79%_top] md:object-[68%_18%]`) with a subtle brightness lift (`brightness-[1.08] contrast-[1.02] saturate-[1.02]`), a light readability scrim, and a fallback studio portrait if the video is unavailable.
+* **Smart Hero Audio Control:** Attempts unmuted playback on load (with muted fallback + first-interaction unmute for strict browsers), offers a translucent glass audio toggle button on the right, auto-mutes when scrolling past `#home`, and restores audio when returning unless manually muted.
+* **Soft Ambient Background Music:** Plays a looping ambient MP3 (`ambient-music.mp3`, `02:06`, `320 kbps`, `preload="metadata"`) once you scroll past the hero section. Capped at a whisper-soft **`14%` volume** with smooth ease-in-out fade-in (`1.4 s`) and fade-out (`0.65 s`) so it never clashes with the hero video's voice, plus a floating bottom-right **`Ambient On` / `Play Music`** toggle pill with animated equalizer bars.
+* **Balanced Purple & Indigo Theme:** Features cohesive soft-medium purple/indigo architectural graph-paper surfaces (`#c4b5fd` → `#bdb2fc` → `#aea2fa`), crisp Playfair Display headings, Space Mono metadata labels, branded **`R.`** SVG favicon, and purple border/glow hover states across cards.
+* **Scroll-Aware Navigation:** Fixed glassmorphic navbar that adapts its surface and button styles across the hero (translucent glass `Hire Me` pill), purple About band, lavender sections, and dark Contact panel, plus a responsive mobile drawer.
 * **Lanyard About Section:** Tilted hanging ID card with verified academics (`8.44 CGPA`, LPU), internship highlights, and core stats.
 * **Scroll-Driven Expertise Curve:** Animated SVG S-curve path connecting four pinned capability cards (`AI & ML`, `Full-Stack`, `DSA`, `Cloud & Deployment`).
-* **Projects & Experience Showcase:** Pinned cards for all 4 featured GitHub repositories (`Nyaya Sahayak`, `LeetCode DSA Solutions` with `11E / 7M / 1H` bar, `WebDev Progress Log`, `CodeCaffeine`), experience highlights, and quick links.
-* **3D-Flip Credentials Marquee:** Infinite scrolling marquee displaying all **17 verified Google Drive PDF proofs** with pause/scroll controls and hover/tap 3D flip cards.
-* **Direct-to-Gmail Contact Form:** Powered by **Web3Forms** with a `mailto:` fallback, honeypot spam guard, one-click copy email pill, and an animated confirmation receipt card.
-* **Connect With Me Footer:** Complete link directory featuring Email, GitHub, LinkedIn, Editorial Portfolio, Resume, and Google Drive Certificates.
+* **Projects, Experience & System Logs:** Pinned cards for all 4 featured GitHub repositories (`Nyaya Sahayak`, `LeetCode DSA Solutions` with `11E / 7M / 1H` bar, `WebDev Progress Log`, `CodeCaffeine`), internship & hackathon highlights, and links to my GitHub profile, Editorial Portfolio, and Interactive Resume.
+* **3D-Flip Credentials Marquee:** Infinite scrolling marquee displaying all **17 verified Google Drive PDF proofs** (including the **CDP Appreciation Certificate** from *Government Senior Secondary School, Jagatpur Jattan*) with pause/scroll controls and hover/tap 3D flip cards.
+* **Direct-to-Gmail Contact Form:** Powered by **Web3Forms** with a `mailto:` fallback, honeypot spam guard, one-click copy email pill, and an animated confirmation receipt card displaying sender details and an IST timestamp.
+* **Connect With Me Footer:** Complete 3×2 directory featuring Email, GitHub, LinkedIn, Editorial Portfolio, Resume, and the Google Drive Certificates folder.
 
 
 ## 🛠️ Technical Concepts Used
 This project implements several core frontend engineering concepts:
 
-### 1. HTML5 Video Lifecycle & Autoplay Handling
+### 1. HTML5 Video & Audio Autoplay Handling
 Modern browsers restrict unmuted autoplay before a user interacts with the page.
-* *Usage:* `Hero.jsx` handles `readyState >= 2`, `loadeddata`, and `canplay` events cleanly, falls back to muted autoplay if blocked, and unmutes seamlessly on the first click, tap, or keypress.
+* *Usage:* Both `Hero.jsx` and `AmbientMusic.jsx` attempt playback cleanly, catch autoplay rejections without errors, and unlock automatically on the first `pointerdown`, `touchend`, `click`, or `keydown` gesture (while ignoring clicks on their own toggle buttons to prevent double-toggling).
 
-### 2. IntersectionObserver (Scroll-Aware Audio)
-Used to react automatically when sections enter or leave the viewport without expensive scroll listeners.
-* *Usage:* When less than 25% of `#home` remains visible, the video automatically mutes; scrolling back up restores audio unless the user manually clicked **Mute Sound**.
+### 2. Smooth `requestAnimationFrame` Audio Fading & Handoff
+Prevents abrupt volume cuts when transitioning between the hero video voiceover and the ambient background track.
+* *Usage:* `AmbientMusic.jsx` ramps audio volume using a cubic ease-in-out curve (`0` ↔ `0.14`) and uses a monotonic fade token (`fadeTokenRef`) plus a `pastHeroRef` check after `await audio.play()` so fast scrolling never causes race conditions or overlapping audio.
 
-### 3. Framer Motion Scroll Animations
-Used for smooth curtain preloader transitions, confirmation receipts, and SVG stroke reveals.
-* *Usage:* `useScroll` + `useTransform` drive the `pathLength` of the S-curve SVG inside `Expertise.jsx`, wrapped inside `<MotionConfig reducedMotion="user">`.
+### 3. `IntersectionObserver` Scroll Orchestration
+Reacts automatically when the hero section enters or leaves the viewport without heavy scroll event listeners.
+* *Usage:* `Hero.jsx` (`threshold: 0.25`) auto-mutes the reel when scrolled past, while `AmbientMusic.jsx` (`threshold: 0.2`) gently fades in the background ambience and shows the bottom-right equalizer pill.
 
-### 4. Tailwind CSS v4 & Custom Theme Surfaces
-Combines utility classes with dedicated CSS classes to keep gradients and graph-paper grids crisp.
-* *Usage:* `.surface-lavender-a/b/c` render pastel lavender/indigo backgrounds (`#ddd6fe` → `#d4d8fc` → `#cfc7fc`) with purple borders and hover glows on every card, paired with `Playfair Display` headings via `.font-display`.
+### 4. Framer Motion Choreography & Clip-Path Reveals
+Used for the curtain preloader, SVG scroll paths, confirmation receipts, and accessible motion defaults.
+* *Usage:* `Preloader.jsx` animates `clipPath` from `inset(100% 0% 0% 0%)` to `inset(0% 0% 0% 0%)` before sliding up. `Expertise.jsx` binds `useScroll` + `useTransform` to an SVG `pathLength`, all wrapped inside `<MotionConfig reducedMotion="user">`.
 
-### 5. Single Source of Truth Data Modeling
-All profile copy, project cards, skills, and verified Google Drive PDF URLs live in one module for easy updates.
+### 5. Tailwind CSS v4 & Custom Theme Surfaces
+Combines utility classes with dedicated CSS classes so gradients and architectural grids never override each other.
+* *Usage:* `.surface-lavender-a/b/c` in `src/index.css` layer purple grid lines over `#c4b5fd` → `#bdb2fc` → `#aea2fa` gradients, paired with `Playfair Display` headings via `.font-display` and `Space Mono` labels via `font-mono`.
+
+### 6. Single Source of Truth Data Modeling
+All profile copy, project cards, skills, experience items, system logs, and verified Google Drive PDF URLs live in one module for easy maintenance.
 * *Usage:* `src/data/portfolio.js` feeds `Hero`, `About`, `Expertise`, `Skills`, `Projects`, `Certifications`, `Contact`, and `Footer`.
 
-### 6. Serverless Form Dispatch & Fallback
+### 7. Serverless Form Dispatch & Fallback
 Allows static Vercel hosting to deliver real emails directly to Gmail without maintaining a custom backend.
 * *Usage:* `Contact.jsx` sends structured fields (`from_name`, `subject`, `replyto`, IST timestamp, `botcheck`) to `api.web3forms.com/submit` when `VITE_WEB3FORMS_KEY` is configured, and gracefully opens a pre-filled `mailto:` draft otherwise.
 
@@ -70,25 +77,27 @@ Student-Video-Portfolio/
 ├── public/
 │   ├── favicon.svg                           # Branded purple/cyan "R." tab icon
 │   └── assets/
+│       ├── ambient-music.mp3                 # Looping ambience track (02:06, 320 kbps, 9.08 MB)
 │       ├── hero-video.mp4                    # 8.0s hero intro reel (1344×768, H.264 + AAC)
 │       ├── ravnoor-kaur.jpeg                 # Lanyard ID badge & fallback portrait
 │       └── ravnoor-portrait-editorial.jpg    # Video poster & social preview image
 ├── src/
 │   ├── components/
-│   │   ├── Preloader.jsx                     # "Ravnoor." entrance curtain
-│   │   ├── Navbar.jsx                        # Adaptive header & mobile drawer
-│   │   ├── Hero.jsx                          # Video stage, audio toggle & auto-mute
+│   │   ├── Preloader.jsx                     # "Ravnoor." bottom-to-top fill wipe curtain
+│   │   ├── Navbar.jsx                        # Adaptive glassmorphic header & mobile drawer
+│   │   ├── Hero.jsx                          # Full-bleed video stage, audio toggle & auto-mute
+│   │   ├── AmbientMusic.jsx                  # Soft fading background MP3 player & equalizer pill
 │   │   ├── About.jsx                         # Lanyard card, bio & metrics strip
 │   │   ├── Expertise.jsx                     # Scroll-drawn S-curve & pinned cards
 │   │   ├── Skills.jsx                        # 2×2 interactive tech stack grid
-│   │   ├── Projects.jsx                      # GitHub repos, experience & links
-│   │   ├── Certifications.jsx                # Infinite 3D-flip PDF marquee
-│   │   ├── Contact.jsx                       # Web3Forms form & confirmation card
-│   │   └── Footer.jsx                        # Wordmark & Connect With Me directory
+│   │   ├── Projects.jsx                      # GitHub repos, experience & system logs
+│   │   ├── Certifications.jsx                # Infinite 3D-flip PDF marquee (17 proofs)
+│   │   ├── Contact.jsx                       # Web3Forms form & confirmation receipt card
+│   │   └── Footer.jsx                        # Wordmark & 3×2 Connect With Me directory
 │   ├── data/
 │   │   └── portfolio.js                      # All profile, project & certificate data
-│   ├── App.jsx                               # Main page layout & MotionConfig
-│   ├── index.css                             # Tailwind v4, pastel surfaces & 3D styles
+│   ├── App.jsx                               # Main layout, MotionConfig & AmbientMusic mount
+│   ├── index.css                             # Tailwind v4, purple surfaces & 3D flip styles
 │   └── main.jsx                              # React entry point
 ├── .env.example                              # Optional VITE_WEB3FORMS_KEY template
 ├── index.html                                # Fonts, favicon & SEO metadata
@@ -100,9 +109,11 @@ Student-Video-Portfolio/
 **Data Schema inside `src/data/portfolio.js`:**
 ```js
 export const profile = { name, role, university, email, links, stats, academics };
-export const expertiseItems = [ { number, tag, title, description, highlights } ];
+export const expertiseItems = [ { number, tag, title, description, highlights, tilt } ];
 export const skillGroups = [ { title, subtitle, skills } ];
-export const featuredProjects = [ { kicker, title, description, tags, repoUrl, demoUrl } ];
+export const featuredProjects = [ { kicker, title, description, tags, metrics, repoUrl, demoUrl } ];
+export const systemLogs = [ { title, subtitle, badge, url } ];
+export const experienceHighlights = [ { role, org, period, detail } ];
 export const certifications = [ { id, category, title, issuer, date, pdfUrl } ]; // 17 PDFs
 ```
 
@@ -138,15 +149,15 @@ npm run preview
 
 ## 🎓 What I Learnt
 Building **Student Video Portfolio** helped me understand:
-* **Responsive Media Design:** Blending widescreen video seamlessly on laptop screens (`md:object-contain` + CSS `mask-image`) while keeping the subject framed cleanly on mobile (`object-[79%_top]`).
-* **Browser Autoplay & Audio UX:** Handling browser audio restrictions gracefully and pairing them with `IntersectionObserver` for scroll-aware muting.
-* **Motion Choreography:** Synchronizing scroll progress, 3D CSS flips, infinite marquees, and accessible `prefers-reduced-motion` preferences.
-* **Styling Architecture:** Managing Tailwind CSS v4 layers cleanly so custom gradients, grids, and hover states never conflict.
+* **Responsive Media Framing & Tone:** Keeping a full-bleed hero video natural and crisp on desktop (`md:object-[68%_18%]`) and mobile (`object-[79%_top]`) with subtle brightness tuning (`brightness-[1.08]`) instead of harsh oversaturation.
+* **Dual-Audio Coordination:** Combining an unmuted hero voiceover reel with a whisper-soft looping ambient track (`14%` volume, `preload="metadata"`) via `IntersectionObserver` and smooth `requestAnimationFrame` fades so the two tracks never collide.
+* **Preloader & Motion Polish:** Creating an intentional bottom-to-top `clip-path` wipe reveal with Framer Motion while respecting `prefers-reduced-motion`.
+* **CSS Cascade in Tailwind v4:** Layering architectural grids and gradients inside dedicated classes (`.surface-lavender-a/b/c`) so backgrounds, contrast, and hover states stay consistent across every section.
 * **Zero-Backend Deployment:** Shipping a full Vite SPA with live Web3Forms Gmail delivery and automatic redeploys on Vercel.
 
 
 ## 🤝 Contributing
-Contributions are welcome! If you have ideas for improvements (like adding a 1080p/4K reel or new interactive sections):
+Contributions are welcome! If you have ideas for improvements (like adding a higher-resolution reel or new interactive sections):
 1. Fork the repository.
 2. Create a new branch (`git checkout -b feature-branch`).
 3. Commit your changes (`git commit -m "feat: add improvement"`).

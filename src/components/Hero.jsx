@@ -139,10 +139,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08 }}
-            className="text-5xl font-black leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
+            className="font-display text-5xl font-bold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl"
           >
             <span className="block text-white">{profile.headlineLine1}</span>
-            <span className="mt-1 block font-[var(--font-display)] italic font-semibold text-[#c4b5fd]">
+            <span className="mt-1 block italic font-semibold text-[#c4b5fd]">
               {profile.headlineLine2}
             </span>
           </motion.h1>

@@ -15,7 +15,7 @@ export default function Skills() {
           <span className="inline-block rounded-full border border-purple-200 bg-purple-50 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#6d28d9]">
             Technical Stack
           </span>
-          <h2 className="mt-5 text-3xl font-black tracking-tight text-[#09061a] sm:text-5xl">
+          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#09061a] sm:text-5xl">
             Technologies I Work With
           </h2>
           <p className="mt-4 text-base text-slate-600 sm:text-lg">

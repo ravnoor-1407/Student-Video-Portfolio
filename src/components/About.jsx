@@ -80,7 +80,7 @@ export default function About() {
           <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#22d3ee]">
             01 · About Me
           </p>
-          <h2 className="mt-3 text-5xl font-black tracking-tight text-white sm:text-6xl">
+          <h2 className="mt-3 font-display text-5xl font-bold tracking-tight text-white sm:text-6xl">
             Hello<span className="text-[#22d3ee]">!</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl">

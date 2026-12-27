@@ -34,7 +34,7 @@ export default function Preloader({ onFinish }) {
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="text-center select-none"
           >
-            <p className="font-[var(--font-display)] text-5xl sm:text-7xl font-bold tracking-tight text-white">
+            <p className="font-display text-5xl sm:text-7xl font-bold tracking-tight text-white">
               Ravnoor<span className="text-[#22d3ee]">.</span>
             </p>
             <p className="mt-3 font-mono text-xs uppercase tracking-[0.28em] text-white/75">

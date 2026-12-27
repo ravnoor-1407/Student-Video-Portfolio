@@ -23,6 +23,10 @@ body {
   font-family: var(--font-sans);
 }
 
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
 /* Subtle architectural graph-paper grids matching reference */
 .bg-grid-80 {
   background-image:

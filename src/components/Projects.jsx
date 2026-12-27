@@ -17,9 +17,9 @@ export default function Projects() {
           <span className="inline-block rounded-full border border-purple-200 bg-purple-50 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#6d28d9]">
             Featured Work
           </span>
-          <h2 className="mt-5 text-3xl font-black tracking-tight text-[#09061a] sm:text-5xl">
+          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#09061a] sm:text-5xl">
             Projects That Define{' '}
-            <span className="relative inline-block">
+            <span className="relative inline-block italic font-semibold text-[#6d28d9]">
               My Journey
               <svg
                 className="pointer-events-none absolute -bottom-2 left-0 w-full"

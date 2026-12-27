@@ -159,6 +159,14 @@ body {
   animation-play-state: paused;
 }
 
+/* Soft left-edge feather so contained desktop hero video melts into midnight indigo */
+@media (min-width: 768px) {
+  .hero-video-blend {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 12%, black 34%, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 12%, black 34%, black 100%);
+  }
+}
+
 /* Giant stretched contact backdrop word */
 .contact-giant-text {
   font-family: Impact, "Arial Black", "Inter", sans-serif;

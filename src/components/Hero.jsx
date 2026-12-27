@@ -71,7 +71,7 @@ export default function Hero() {
         muted={muted}
         playsInline
         preload="auto"
-        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-contain md:object-right-bottom transition-opacity duration-700 ${
+        className={`hero-video-blend absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-contain md:object-right-bottom transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />

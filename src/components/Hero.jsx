@@ -55,6 +55,12 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#09061a] text-white"
     >
+      {/* Seamless midnight-indigo base matching video edges when contained on desktop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_18%,rgba(14,116,144,0.32),rgba(76,29,149,0.22)_38%,#06061a_76%)]"
+        aria-hidden="true"
+      />
+
       {/* Drop-in hero video layer (auto-activates when /assets/hero-video.mp4 is added) */}
       <video
         ref={videoRef}
@@ -65,7 +71,7 @@ export default function Hero() {
         muted={muted}
         playsInline
         preload="auto"
-        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-top transition-opacity duration-700 ${
+        className={`absolute inset-0 h-full w-full object-cover object-[79%_top] md:object-contain md:object-right-bottom transition-opacity duration-700 ${
           hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />
@@ -114,9 +120,13 @@ export default function Hero() {
         </div>
       )}
 
-      {/* Readability scrim: bottom-up on mobile so portrait shines above, left-to-right on desktop */}
+      {/* Readability & edge-blend scrims so the video frame melts seamlessly into the hero */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09061a]/92 via-[#09061a]/55 to-[#09061a]/20 md:bg-gradient-to-r md:from-[#09061a]/92 md:via-[#09061a]/55 md:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06061a]/92 via-[#06061a]/50 to-[#06061a]/25 md:bg-gradient-to-r md:from-[#06061a] md:via-[#06061a]/55 md:to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 hidden h-28 bg-gradient-to-b from-[#06061a]/80 to-transparent md:block"
         aria-hidden="true"
       />
 
